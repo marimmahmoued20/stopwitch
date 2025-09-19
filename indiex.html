@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> Stopwatch</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background: #fce4ec; /* خلفية وردية فاتحة */
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .stopwatch {
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      border: 6px solid #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: url("roma2.jpeg") no-repeat center/cover;
+      position: relative;
+      box-shadow: 0 0 30px #ff80ab, 0 0 60px #ff80ab;
+      overflow: hidden;
+    }
+
+    .stopwatch::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      backdrop-filter: blur(3px) brightness(0.8);
+      border-radius: 50%;
+      z-index: 1;
+    }
+
+    #time {
+      font-size: 2rem;
+      font-weight: 400;
+      color: #fff;
+      text-shadow: 0 0 10px #fff, 0 0 20px #ff80ab;
+      position: relative;
+      z-index: 2;
+    }
+
+    .buttons {
+      margin-top: 15px;
+      position: relative;
+      z-index: 2;
+    }
+
+    button {
+      background: #ff80ab;
+      border: none;
+      border-radius: 20px;
+      padding: 8px 16px;
+      margin: 0 5px;
+      font-size: 0.9rem;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 0 10px #ff80ab, 0 0 20px #ff80ab;
+      transition: 0.2s;
+    }
+    button:hover {
+      transform: scale(1.1);
+      background: #ff4081;
+    }
+
+    .laps {
+      margin-top: 15px;
+      font-size: 0.8rem;
+      color: #fff;
+      max-height: 80px;
+      overflow-y: auto;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+  </style>
+</head>
+<body>
+  <div class="stopwatch">
+    <div id="time">00:00:00</div>
+    <div class="buttons">
+      <button onclick="start()">Start</button>
+      <button onclick="pause()">Pause</button>
+      <button onclick="reset()">Reset</button>
+      <button onclick="lap()">Lap</button>
+    </div>
+    <div class="laps" id="laps"></div>
+  </div>
+
+  <script>
+    let timer;
+    let elapsed = 0;
+    let running = false;
+
+    function updateTime() {
+      const hrs = String(Math.floor(elapsed / 3600)).padStart(2, '0');
+      const mins = String(Math.floor((elapsed % 3600) / 60)).padStart(2, '0');
+      const secs = String(elapsed % 60).padStart(2, '0');
+      document.getElementById('time').textContent = `${hrs}:${mins}:${secs}`;
+    }
+
+    function start() {
+      if (!running) {
+        running = true;
+        timer = setInterval(() => {
+          elapsed++;
+          updateTime();
+        }, 1000);
+      }
+    }
+
+    function pause() {
+      running = false;
+      clearInterval(timer);
+    }
+
+    function reset() {
+      running = false;
+      clearInterval(timer);
+      elapsed = 0;
+      updateTime();
+      document.getElementById('laps').innerHTML = "";
+    }
+
+    function lap() {
+      if (running) {
+        const laps = document.getElementById('laps');
+        const newLap = document.createElement('div');
+        newLap.textContent = document.getElementById('time').textContent;
+        laps.appendChild(newLap);
+      }
+    }
+
+    updateTime();
+  </script>
+</body>
+</html>
